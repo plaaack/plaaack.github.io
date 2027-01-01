@@ -3,44 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>disque - plaack</title>
+<title>disque</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../style.css">
 <style>pre { overflow-x: auto; }</style>
 </head>
 <body>
-<h1>Gratter 100 Go à macOS</h1>
-<p>J’ai plus beaucoup de place sur Linux et macOS en a plein, donc je lui en prends. Je note tout ici pour l’avoir sous les yeux une fois sur macOS.</p>
+<p>prendre de la place à macos pour la mettre sur linux</p>
 
-<h2>Avant</h2>
-<p>Je sauvegarde ce que je veux pas perdre, macOS et Linux. Et je branche le chargeur.</p>
-<p>Pour aller sur macOS : j’éteins le Mac, je rallume en restant appuyé sur le bouton jusqu’aux options de démarrage, et je choisis macOS.</p>
+<p>d’abord sauvegarder mes trucs, macos et linux<br>
+et brancher le chargeur</p>
 
-<h2>La place</h2>
-<p>Je regarde ce qu’il reste dans Réglages &gt; Général &gt; Stockage. Faut laisser 50 Go à macOS, sinon il peut plus faire ses mises à jour.</p>
-<p>Plus de 150 Go libres : je mets 334GB dans la commande, ça m’en donne 100.<br>
-Entre 100 et 150 : je mets 384GB, ça m’en donne 50.<br>
-Moins de 100 : je fais du tri avant.</p>
+<p>éteindre le mac, rallumer en restant appuyé sur le bouton, choisir macos</p>
 
-<h2>Les commandes</h2>
-<p>Dans le Terminal :</p>
+<p>aller dans réglages &gt; général &gt; stockage et regarder ce qu’il reste<br>
+plus de 150 go : je mets 334GB<br>
+entre 100 et 150 : je mets 384GB<br>
+moins de 100 : faut que je supprime des trucs avant</p>
+
+<p>ouvrir le terminal</p>
 <pre>diskutil list</pre>
-<p>Dans disk0, je cherche la ligne Apple_APFS qui fait environ 434 GB. Normalement c’est disk0s2. Si c’est un autre numéro, je mets celui-là à la place dans les commandes d’après. Si je trouve rien à 434 GB, je touche à rien.</p>
-<p>Ça, c’est juste pour voir jusqu’où je peux descendre, ça change rien :</p>
+
+<p>dans disk0 chercher la ligne Apple_APFS qui fait 434 GB à peu près<br>
+normalement c’est disk0s2, si c’est un autre je change dans les commandes<br>
+si y a rien à 434 je touche à rien</p>
+
 <pre>diskutil apfs resizeContainer disk0s2 limits</pre>
-<p>Le minimum doit être en dessous du chiffre que j’ai choisi. Si c’est bon, je ferme tout et je lance la vraie :</p>
+<p>ça change rien, c’est juste pour voir le minimum<br>
+faut qu’il soit plus petit que mon chiffre</p>
+
+<p>tout fermer et lancer la vraie</p>
 <pre>diskutil apfs resizeContainer disk0s2 334GB</pre>
-<p>Le Mac peut se figer quelques minutes, c’est normal, je l’éteins surtout pas. Si y a une erreur, je prends une photo et j’arrête là.</p>
-<p>Après je refais <code>diskutil list</code>, et je dois voir « free space » juste après macOS.</p>
+<p>ça peut freeze quelques minutes, surtout pas éteindre<br>
+si y a une erreur je prends une photo et j’arrête</p>
 
-<h2>À pas faire</h2>
-<p>Passer par Utilitaire de disque, il s’embrouille quand y a Linux.<br>
-Créer une partition dans l’espace libre, je le laisse vide.<br>
-Supprimer une partition, surtout pas Apple_APFS_Recovery, sinon le Mac risque de plus démarrer.</p>
+<p>refaire diskutil list, y a « free space » juste après macos = c’est bon</p>
 
-<h2>Après</h2>
-<p>Je redémarre sur NixOS (même bouton, même menu) et je dis à Claude que c’est fait. Il reste à créer la partition et à déplacer mon dossier perso dessus.</p>
+<p>pas utiliser utilitaire de disque, ça bug avec linux<br>
+pas créer de partition dans l’espace vide<br>
+pas supprimer de partition, surtout pas Apple_APFS_Recovery sinon le mac peut plus démarrer</p>
 
-<p>Les infos viennent de <a href="https://asahilinux.org/docs/sw/partitioning-cheatsheet/">la doc d’Asahi</a>.</p>
+<p>après je redémarre sur nixos (même bouton) et je dis à claude que c’est fait</p>
 </body>
 </html>
