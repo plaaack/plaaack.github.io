@@ -1,0 +1,13 @@
+:root { color-scheme: dark; }
+
+html { background: #000; }
+
+body {
+  max-width: 36rem;
+  margin: 2.5rem clamp(1rem, 8vw, 7rem);
+  color: #ddd;
+  font: 1rem/1.55 Helvetica, Arial, sans-serif;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.1rem; margin-top: 1.8rem; }
