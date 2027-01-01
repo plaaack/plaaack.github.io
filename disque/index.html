@@ -3,66 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prendre de la place à macOS - plaack</title>
+<title>disque - plaack</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../style.css">
-<style>
-pre { overflow-x: auto; padding: .6rem .8rem; border: 1px solid #444; }
-li { margin: .5rem 0; }
-</style>
+<style>pre { overflow-x: auto; }</style>
 </head>
 <body>
-<h1>Prendre de la place à macOS pour Linux</h1>
-<p>But : enlever 100 Go à macOS pour y mettre le dossier personnel de Linux. Côté macOS, il n’y a qu’une seule commande qui change quelque chose, à l’étape 5.</p>
+<h1>Gratter 100 Go à macOS</h1>
+<p>J’ai plus beaucoup de place sur Linux et macOS en a plein, donc je lui en prends. Je note tout ici pour l’avoir sous les yeux une fois sur macOS.</p>
 
-<h2>1. Sauvegarder</h2>
-<p>Copie ce que tu ne veux pas perdre, côté macOS et côté Linux, sur un disque externe ou en ligne. Branche le chargeur et laisse-le jusqu’à la fin.</p>
+<h2>Avant</h2>
+<p>Je sauvegarde ce que je veux pas perdre, macOS et Linux. Et je branche le chargeur.</p>
+<p>Pour aller sur macOS : j’éteins le Mac, je rallume en restant appuyé sur le bouton jusqu’aux options de démarrage, et je choisis macOS.</p>
 
-<h2>2. Démarrer sur macOS</h2>
-<ol>
-<li>Éteins le Mac complètement.</li>
-<li>Appuie sur le bouton d’allumage et garde-le enfoncé jusqu’à voir les options de démarrage.</li>
-<li>Choisis macOS.</li>
-</ol>
+<h2>La place</h2>
+<p>Je regarde ce qu’il reste dans Réglages &gt; Général &gt; Stockage. Faut laisser 50 Go à macOS, sinon il peut plus faire ses mises à jour.</p>
+<p>Plus de 150 Go libres : je mets 334GB dans la commande, ça m’en donne 100.<br>
+Entre 100 et 150 : je mets 384GB, ça m’en donne 50.<br>
+Moins de 100 : je fais du tri avant.</p>
 
-<h2>3. Regarder la place libre</h2>
-<p>Réglages Système, Général, Stockage. Garde au moins 50 Go libres pour macOS, sinon ses mises à jour vont coincer.</p>
-<ul>
-<li>150 Go libres ou plus : tu peux enlever 100 Go, la taille à écrire à l’étape 5 est <b>334GB</b>.</li>
-<li>Entre 100 et 150 Go libres : enlève 50 Go, la taille à écrire est <b>384GB</b>.</li>
-<li>Moins de 100 Go : fais d’abord du ménage dans macOS.</li>
-</ul>
-
-<h2>4. Trouver le bon numéro</h2>
-<p>Ouvre le Terminal et tape :</p>
+<h2>Les commandes</h2>
+<p>Dans le Terminal :</p>
 <pre>diskutil list</pre>
-<p>Dans la partie <b>disk0</b>, cherche la ligne « Apple_APFS » d’environ <b>434 GB</b>. Son nom est au bout de la ligne, normalement <b>disk0s2</b>. Le numéro peut changer : si c’est un autre, remplace disk0s2 par le tien dans la suite.</p>
-<p>Si aucune ligne ne fait environ 434 GB, arrête-toi là.</p>
-<p>Vérifie ensuite jusqu’où macOS accepte de descendre. Cette commande ne modifie rien :</p>
+<p>Dans disk0, je cherche la ligne Apple_APFS qui fait environ 434 GB. Normalement c’est disk0s2. Si c’est un autre numéro, je mets celui-là à la place dans les commandes d’après. Si je trouve rien à 434 GB, je touche à rien.</p>
+<p>Ça, c’est juste pour voir jusqu’où je peux descendre, ça change rien :</p>
 <pre>diskutil apfs resizeContainer disk0s2 limits</pre>
-<p>Le minimum affiché doit être plus petit que la taille choisie à l’étape 3.</p>
-
-<h2>5. Réduire macOS</h2>
-<p>Ferme tes applis, puis tape, avec ta taille :</p>
+<p>Le minimum doit être en dessous du chiffre que j’ai choisi. Si c’est bon, je ferme tout et je lance la vraie :</p>
 <pre>diskutil apfs resizeContainer disk0s2 334GB</pre>
-<p>Le Mac peut se figer quelques minutes. C’est normal : ne l’éteins pas et ne ferme pas le Terminal.</p>
-<p>S’il y a une erreur, n’insiste pas. Prends le message en photo et arrête-toi là.</p>
+<p>Le Mac peut se figer quelques minutes, c’est normal, je l’éteins surtout pas. Si y a une erreur, je prends une photo et j’arrête là.</p>
+<p>Après je refais <code>diskutil list</code>, et je dois voir « free space » juste après macOS.</p>
 
-<h2>6. Vérifier</h2>
-<pre>diskutil list</pre>
-<p>Tu dois voir une ligne « free space » d’environ 100 GB (ou 50 GB) juste après la partition macOS. Laisse cet espace vide.</p>
+<h2>À pas faire</h2>
+<p>Passer par Utilitaire de disque, il s’embrouille quand y a Linux.<br>
+Créer une partition dans l’espace libre, je le laisse vide.<br>
+Supprimer une partition, surtout pas Apple_APFS_Recovery, sinon le Mac risque de plus démarrer.</p>
 
-<h2>À ne pas faire</h2>
-<ul>
-<li>Ne passe pas par l’appli Utilitaire de disque, elle se trompe quand il y a Linux sur le disque.</li>
-<li>Ne crée pas de partition dans l’espace libre.</li>
-<li>Ne supprime aucune partition, surtout pas « Apple_APFS_Recovery » : sans elle, le Mac peut ne plus démarrer.</li>
-</ul>
+<h2>Après</h2>
+<p>Je redémarre sur NixOS (même bouton, même menu) et je dis à Claude que c’est fait. Il reste à créer la partition et à déplacer mon dossier perso dessus.</p>
 
-<h2>7. Revenir sur Linux</h2>
-<p>Redémarre. Si le Mac repart sur macOS, refais l’étape 2 et choisis NixOS.</p>
-<p>Ouvre Claude Code et dis : « c’est fait, l’espace est libéré ». La suite se fait là-bas : créer la partition chiffrée, copier le dossier personnel dessus, vérifier la copie, puis basculer. L’ancien dossier reste en place tant que le nouveau n’a pas été testé.</p>
-
-<p>Source : <a href="https://asahilinux.org/docs/sw/partitioning-cheatsheet/">la doc d’Asahi Linux sur les partitions</a>.</p>
+<p>Les infos viennent de <a href="https://asahilinux.org/docs/sw/partitioning-cheatsheet/">la doc d’Asahi</a>.</p>
 </body>
 </html>
